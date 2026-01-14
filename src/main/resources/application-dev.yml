@@ -1,0 +1,98 @@
+server:
+  port: 16000
+spring:
+  application:
+    name: hr-integration
+  servlet:
+    multipart:
+      max-file-size: 1024MB  #上传一个文件最大值  默认是1MB
+      max-request-size: 1024MB #上传多个文件最大值  默认是10MB
+  datasource:
+    url: jdbc:mysql://10.10.12.214:3306/t_hr_ytl_hospital?characterEncoding=utf8&useUnicode=true&useSSL=false&serverTimezone=Asia/Shanghai
+    username: root
+    password: 123456
+  redis:
+    host: 10.10.12.215
+    port: 6379
+    database: 10
+    timeout: 10000
+    password:
+    mode: single
+#---------------------fdfs---------------------
+fdfs:
+  so-timeout: 1501
+  connect-timeout: 601
+  thumb-image: #缩略图生成参数
+    width: 200
+    height: 200
+  tracker-list:            #TrackerList参数,支持多个
+  accessUrl: http://10.10.12.217:9019/
+  accessKey: oH7vYURTxG7q7odEbQU0
+  secretKey: ilxr9v87WWmgwMVrwLFsbFK5UgXpcGkPkeQfhPQJ
+cors:
+  enable: true
+
+pingtech:
+  #日志参数
+  log-server:
+    domain: http://127.0.0.1:16000
+    operation: true
+    sql: false
+#定时任务开关
+task:
+  enabled: true
+#造预警数据开关
+mock:
+  enabled: false
+#上传数据至市级转发子系统
+municipal-transfer:
+  url: http://127.0.0.1:17000/treeinf/api/data/
+  accessKey: oH7vYURTxG7q7odEbQU0
+  firmLx: 110116
+  enable: true
+# 市级专网业务子系统
+municipal-business:
+  url: http://127.0.0.1:17000
+  secretKey: a2a70d183dfa****b61cab769dee41f9
+  accessKey: oH7vYURTxG7q7odEbQU0
+  iamgeUrl: http://14.17.32.6/pics/
+  districtCode: 110116
+  enable: false
+#数据权限配置
+system:
+  data-rights:
+    configList:
+      - businessName: deptCode
+        businessDomain: http://localhost:${server.port}
+        fieldName: dept_code
+        includeTables:
+          - t_warn_info
+          - t_warn_result
+          - t_device
+          - t_device_online
+          - sys_dept
+          - t_care_personnel
+          - t_vehicle_speed
+          - t_area
+
+#dhUrl:大华平台ICC请求ip端口号大华设备，人脸，车辆抓拍接口地址  1400-org:机构编码 1-12 公安机关机构代码 公安机关机构代码 appUrl:平台1400app地址
+# webUrl 1400自己平台web地址 serverId:上级节点服务ID,ysUrl:宇视小平台服务,userName:宇视小平台账号
+# password:宇视小平台密码 enable:是否启用宇视小平台服务 ftpUrl:ftp地址
+api:
+  dhUrl: http://127.0.0.1:16008
+  org: 110160010050
+  appUrl: http://106.13.37.113:19100
+  webUrl: http://106.13.37.113:19101
+  serverId: 43100220245037760522
+  ysUrl: http://10.10.12.216:8006
+  userName: admin
+  password: admin
+  enable: false
+  antiEnable: false
+  registerEnable: false
+  ftpUrl: http://10.10.12.216:8008
+  ftpEnable: false
+video:
+  enable: false
+ws:
+  native: ws
